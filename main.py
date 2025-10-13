@@ -12,6 +12,10 @@ app = FastAPI(title="Asset Management System")
 
 Base.metadata.create_all(bind=engine)
 
+@app.get("/")
+def root():
+    return {"Welcome to Asset Management System"}
+
 @app.on_event("startup")
 def startup_event():
     db: Session = next(get_db())
